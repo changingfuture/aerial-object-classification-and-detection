@@ -153,15 +153,12 @@ The classification and detection models run independently. As a result, their pr
 
 ## Project Structure
 
-## Project Structure
-
 ```text
 aerial-object-classification-and-detection/
 │
-├── 1. dataset/                            # Image datasets
-│
+├── 1. dataset/                     # Dataset (not included)
 ├── 2. notebooks/
-│   └── augmentation_testing.ipynb           # Augmentation experiments
+│   └── augmentation_testing.ipynb
 │
 ├── 3. src/
 │   ├── detection/
@@ -195,7 +192,6 @@ aerial-object-classification-and-detection/
 ├── 4. models/
 │   ├── classification/
 │   │   └── bird_drone_cnn.onnx
-│   │
 │   └── detection/
 │       ├── best.pt
 │       └── yolov8n.pt
@@ -203,26 +199,23 @@ aerial-object-classification-and-detection/
 ├── 5. results/
 │   ├── detection/
 │   │   └── predictions/
-│     │
 │   ├── metrics/
 │   │   ├── cnn_classification_report.txt
-│     │   └── mobilenet_classification_report.txt
-│     │
+│   │   └── mobilenet_classification_report.txt
 │   ├── plots/
 │   │   ├── cnn_accuracy.png
-│     │   ├── cnn_cm.png
-│     │   ├── cnn_loss.png
-│     │   ├── mobilenet_accuracy.png
-│     │   ├── mobilenet_cm.png
-│     │   ├── mobilenet_loss.png
-│     │   ├── model_comparison.png
-│     │   └── yolo_performance.png
-│     │
-│   ├── cnn_history.pkl
-│     └── mobilenet_history.pkl
+│   │   ├── cnn_cm.png
+│   │   ├── cnn_loss.png
+│   │   ├── mobilenet_accuracy.png
+│   │   ├── mobilenet_cm.png
+│   │   ├── mobilenet_loss.png
+│   │   ├── model_comparison.png
+│   │   └── yolo_performance.png
+│     ├── cnn_history.pkl
+│   └── mobilenet_history.pkl
 │
 ├── 6. app/
-│   └── app.py                              # Streamlit application
+│   └── app.py
 │
 ├── .gitignore
 ├── packages.txt
