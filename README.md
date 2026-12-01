@@ -6,6 +6,12 @@ The project combines image classification and object detection to explore differ
 
 ---
 
+## 🚀 Live Application
+
+Explore the live application and test bird and drone classification and detection:
+
+🔗 [Launch Aerial Object Classification & Detection](https://aerial-object-classification-and-detection-7ucknozrjrllf5qzusy.streamlit.app/)
+
 ## Overview
 
 Aerial imagery can contain objects that are difficult to distinguish depending on their size, appearance, viewing angle, and environment. This project focuses on identifying two classes of aerial objects: **Birds and Drones**.
