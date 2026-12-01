@@ -217,7 +217,7 @@ aerial-object-classification-and-detection/
 │   │   ├── mobilenet_loss.png
 │   │   ├── model_comparison.png
 │   │   └── yolo_performance.png
-│     ├── cnn_history.pkl
+│   ├── cnn_history.pkl
 │   └── mobilenet_history.pkl
 │
 ├── 6. app/
