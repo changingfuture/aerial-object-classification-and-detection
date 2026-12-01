@@ -7,5 +7,4 @@ onnxruntime
 ultralytics
 tensorflow
 scikit-learn
-pandas
 seaborn
