@@ -1,0 +1,269 @@
+# Aerial Object Classification & Detection
+
+A deep learning project exploring the classification and detection of birds and drones in aerial imagery using Convolutional Neural Networks, transfer learning, and YOLO object detection.
+
+The project combines image classification and object detection to explore different approaches to aerial object recognition.
+
+---
+
+## Overview
+
+Aerial imagery can contain objects that are difficult to distinguish depending on their size, appearance, viewing angle, and environment. This project focuses on identifying two classes of aerial objects: **Birds and Drones**.
+
+Three deep learning approaches were implemented and evaluated:
+
+- Custom Convolutional Neural Network (CNN)
+- MobileNetV2 using Transfer Learning
+- YOLO11n for Object Detection
+
+A Streamlit application was also developed to demonstrate classification and detection using the trained models.
+
+## Features
+
+- Binary image classification (Bird vs Drone)
+- Custom CNN architecture
+- MobileNetV2 transfer learning
+- YOLO11n object detection
+- Model evaluation and comparison
+- Confusion matrix and performance visualizations
+- ONNX-based CNN inference
+- Interactive Streamlit application
+- Adjustable detection confidence threshold
+
+## Models & Methodology
+
+### 1. Custom CNN
+
+A convolutional neural network developed from scratch for binary image classification.
+
+**Architecture:**
+
+- Input layer: 224 × 224 × 3
+- Three convolutional layers with ReLU activation
+- Max pooling layers
+- Flatten layer
+- Dense layer with 128 neurons
+- Dropout (0.5)
+- Sigmoid output layer
+
+The model was trained to classify images into Bird or Drone categories.
+
+### 2. MobileNetV2
+
+MobileNetV2 was used as a transfer learning approach for the same binary classification task.
+
+The model was evaluated against the custom CNN to compare the performance of a custom architecture with a pretrained architecture.
+
+### 3. YOLO11n
+
+YOLO11n was trained for bird and drone object detection.
+
+Unlike image classification, object detection identifies objects within an image and predicts their locations using bounding boxes. This allows the model to detect and localize objects within the same image.
+
+## Results
+
+### Image Classification
+
+Both classification models were evaluated on the test dataset containing 215 images.
+
+| Metric | Custom CNN | MobileNetV2 |
+|---|---:|---:|
+| Accuracy | 89.30% | 76.74% |
+| Macro Precision | 89.05% | 76.37% |
+| Macro Recall | 89.43% | 76.37% |
+| Macro F1-score | 89.19% | 76.37% |
+
+The Custom CNN achieved higher test performance than MobileNetV2 across the evaluated metrics.
+
+### Custom CNN — Confusion Matrix
+
+| | Predicted Bird | Predicted Drone |
+|---|---:|---:|
+| Actual Bird | 107 | 14 |
+| Actual Drone | 9 | 85 |
+
+### MobileNetV2 — Confusion Matrix
+
+| | Predicted Bird | Predicted Drone |
+|---|---:|---:|
+| Actual Bird | 96 | 25 |
+| Actual Drone | 25 | 69 |
+
+### Object Detection — YOLO11n
+
+| Metric | Result |
+|---|---:|
+| Precision | 98.1% |
+| Recall | 98.3% |
+| mAP@50 | 99.3% |
+| mAP@50–95 | 76.4% |
+
+YOLO11n achieved strong detection results on the evaluated test dataset. The difference between mAP@50 and mAP@50–95 reflects the increased difficulty of achieving accurate bounding-box localization under stricter IoU thresholds.
+
+## Model Comparison
+
+The classification models were evaluated on the same test dataset.
+
+The Custom CNN outperformed MobileNetV2 in accuracy, macro precision, macro recall, and macro F1-score in this experiment.
+
+The results demonstrate that a custom architecture can perform competitively against a transfer learning approach on a particular dataset. However, these results do not establish that the custom CNN will generalize better to all aerial imagery.
+
+## Application
+
+A Streamlit-based application was developed to demonstrate the models.
+
+The application provides:
+
+- Image upload
+- CNN-based image classification
+- YOLO-based object detection
+- Prediction confidence display
+- Bounding-box visualization
+- Adjustable detection confidence threshold
+
+The classification and detection models run independently. As a result, their predictions may differ because they perform different tasks and use different model architectures.
+
+## Visual Results
+
+### Classification
+
+#### Custom CNN
+
+![CNN Accuracy](5.%20results/plots/cnn_accuracy.png)
+
+![CNN Loss](5.%20results/plots/cnn_loss.png)
+
+![CNN Confusion Matrix](5.%20results/plots/cnn_cm.png)
+
+#### MobileNetV2
+
+![MobileNet Accuracy](5.%20results/plots/mobilenet_accuracy.png)
+
+![MobileNet Loss](5.%20results/plots/mobilenet_loss.png)
+
+![MobileNet Confusion Matrix](5.%20results/plots/mobilenet_cm.png)
+
+### Model Comparison
+
+![Model Comparison](5.%20results/plots/model_comparison.png)
+
+### YOLO11n
+
+![YOLO Performance](5.%20results/plots/yolo_performance.png)
+
+## Project Structure
+
+```text
+aerial_object_classification_and_detection/
+│
+├── 1. dataset/                  # Datasets (not included)
+├── 2. notebooks/                # Experiments and notebooks
+├── 3. src/                      # Source code
+├── 4. models/                    # Trained models
+│   ├── classification/
+│   │   └── bird_drone_cnn.onnx
+│   ├── detection/
+│   │   └── best.pt
+│   ├── best_cnn.keras
+│   └── best_mobilenet.keras
+│
+├── 5. results/
+│   ├── detection_predictions/
+│   ├── metrics/
+│   ├── plots/
+│   ├── cnn_history.pkl
+│   └── mobilenet_history.pkl
+│
+├── 6. app/
+│   └── app.py
+│
+├── 7. docs/
+│
+├── requirements.txt
+├── .gitignore
+└── README.md
+```
+
+## Installation
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/YOUR_USERNAME/aerial_object_classification_and_detection.git
+```
+
+### 2. Navigate to the project directory
+
+```bash
+cd aerial_object_classification_and_detection
+```
+
+### 3. Create a virtual environment
+
+```bash
+python -m venv venv
+```
+
+Activate it on Windows:
+
+```powershell
+venv\Scripts\activate
+```
+
+Activate it on Linux/macOS:
+
+```bash
+source venv/bin/activate
+```
+
+### 4. Install dependencies
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+## Running the Application
+
+Launch the Streamlit application from the project root:
+
+```bash
+python -m streamlit run "6. app/app.py"
+```
+
+Once launched, open the local URL displayed in the terminal, upload an image, and explore the classification and object detection results.
+
+## Dataset
+
+The project uses image datasets containing birds and drones for classification and object detection.
+
+The classification dataset is organized into training, validation, and testing splits.
+
+The object detection dataset contains images with bounding-box annotations for the Bird and Drone classes.
+
+Datasets are not included in this repository.
+
+To reproduce training and evaluation, download the corresponding datasets from their original sources and arrange them according to the directory structure expected by the project scripts.
+
+Dataset sources and licensing information should be retained with the original dataset documentation.
+
+## Limitations
+
+- Model performance depends on the quality and diversity of the datasets.
+- Performance on unseen environments may differ from the reported test results.
+- Image classification produces an image-level prediction and does not localize objects.
+- Object detection performance can be affected by object size, image quality, environmental conditions, and confidence thresholds.
+- High evaluation scores do not guarantee reliable real-world performance.
+
+## Future Improvements
+
+- Expand the dataset with more diverse aerial imagery.
+- Improve performance on difficult and ambiguous images.
+- Explore additional architectures and training strategies.
+- Optimize models for real-time and edge-device deployment.
+- Improve robustness across different lighting, backgrounds, distances, and viewing angles.
+
+## Acknowledgements
+
+This project was developed as a learning experience in machine learning, computer vision, image classification, transfer learning, and object detection.
+
+Special thanks to the developers and contributors of TensorFlow, Keras, Ultralytics, ONNX Runtime, Streamlit, and the dataset providers whose resources supported this project.

@@ -1,0 +1,11 @@
+
+streamlit
+numpy
+pillow
+matplotlib
+onnxruntime
+ultralytics
+tensorflow
+scikit-learn
+pandas
+seaborn
