@@ -8,13 +8,13 @@ plot_path = project_path / "5. results" / "plots"
 plot_path.mkdir(parents=True, exist_ok=True)
 
 metrics = ["Precision", "Recall", "mAP@50", "mAP@50-95"]
-scores = [98.1, 98.3, 99.3, 76.4]
+scores = [97.4, 97.9, 98.8, 76.8]
 
 plt.figure(figsize=(9, 6))
 
 bars = plt.bar(metrics, scores)
 
-plt.title("YOLO11n - Object Detection Performance")
+plt.title("YOLOv8n - Object Detection Performance")
 plt.xlabel("Metrics")
 plt.ylabel("Score (%)")
 plt.ylim(0, 110)
@@ -35,4 +35,4 @@ plt.savefig(
 
 plt.show()
 
-print("Inference Speed: approximately 4.3 ms per image")
+print("Performance graph saved:", plot_path / "yolo_performance.png")

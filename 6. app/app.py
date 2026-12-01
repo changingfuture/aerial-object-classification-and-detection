@@ -97,7 +97,7 @@ st.sidebar.title("⚙️ Model Settings")
 
 st.sidebar.markdown("### Model Status")
 
-st.sidebar.success("YOLO11 · Object Detection")
+st.sidebar.success("YOLOv8 · Object Detection")
 
 if cnn_available:
     st.sidebar.success("CNN · Image Classification")
@@ -147,7 +147,7 @@ with info1:
     )
 
 with info2:
-    st.markdown("#### 🎯 YOLO11")
+    st.markdown("#### 🎯 YOLOv8")
     st.caption(
         "Object Detection · Locates and identifies individual objects"
     )
@@ -213,7 +213,7 @@ if uploaded_file is not None:
         # YOLO DETECTION
 
         with col2:
-            st.markdown("## 🎯 YOLO11")
+            st.markdown("## 🎯 YOLOv8")
             st.caption("Object-level detection")
 
             results = model.predict(
@@ -308,5 +308,5 @@ else:
 
     **Models used:**
     - CNN — Image classification
-    - YOLO11 — Object detection
+    - YOLOv8 — Object detection
     """)

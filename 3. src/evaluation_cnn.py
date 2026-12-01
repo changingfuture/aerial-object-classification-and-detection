@@ -1,59 +1,61 @@
-import tensorflow as tf
-from pathlib import Path
-import numpy as np
+import sys
 import matplotlib.pyplot as plt
-import seaborn as sns
-from preprocessing.dataset_loader import test_ds
-from sklearn.metrics import confusion_matrix,classification_report
+from PIL import Image
+from pathlib import Path
 
-project_path = Path(__file__).resolve().parent.parent
-model_path= project_path / "4. models" / "best_cnn.keras"
+project_root = Path(__file__).resolve().parent.parent
+sys.path.append(str(project_root / "3. src"))
 
-model = tf.keras.models.load_model(model_path)
-print("Model successfully loaded.")
-print("Test Batches: ", len(test_ds))
+from models.predict_cnn import predict_image
 
-test_loss, test_accuracy = model.evaluate(test_ds)
-print("\nTest Loss: ", test_loss)
-print("\nTest Accuracy: ", test_accuracy)
+test_path = project_root / "1. dataset" / "test"
+print("Test Path:", test_path)
+print("Path Exists:", test_path.exists())
 
-y_true = np.concatenate([labels.numpy() for images, labels in test_ds])
-y_prob= model.predict(test_ds)
-y_pred = (y_prob > 0.5).astype(int).flatten()
-cm = confusion_matrix(y_true, y_pred)
+classes = ["bird", "drone"]
+mistakes = []
+correct = 0
+total = 0
 
-plt.figure(figsize=(6,5))
-sns.heatmap(
-    cm,
-    annot=True, fmt="d",
-    cmap="Blues",
-    xticklabels=["Bird","Drone"] , yticklabels=["Bird","Drone"]
-)
+for class_name in classes:
+    class_path = test_path / class_name
 
-plt.title("Custom CNN - Confusion Matrix")
-plt.xlabel("Predicted Label")
-plt.ylabel("True Label")
+    for image_path in class_path.glob("*"):
+        try:
+            image = Image.open(image_path)
+            prediction, score = predict_image(image)
 
-plt.savefig(project_path / "5. results" / "plots" / "cnn_cm.png")
+            total += 1
+
+            if prediction == class_name:
+                correct += 1
+            else:
+                mistakes.append((image_path.name, class_name, prediction, score))
+
+        except Exception as e:
+            print(f"Error: {image_path.name} | {e}")
+
+print("\n--- CNN Error Analysis ---")
+print(f"Total Images: {total}")
+print(f"Correct: {correct}")
+print(f"Incorrect: {len(mistakes)}")
+print(f"Accuracy: {(correct / total) * 100:.2f}%")
+
+print("\n--- Misclassified Images ---")
+
+for name, actual, predicted, score in mistakes:
+    print(f"{name} | Actual: {actual} | Predicted: {predicted} | Score: {score:.4f}")
+
+plt.figure(figsize=(16, 12))
+
+for i, (name, actual, predicted, score) in enumerate(mistakes):
+    image_path = test_path / actual / name
+    image = Image.open(image_path)
+
+    plt.subplot(4, 6, i + 1)
+    plt.imshow(image)
+    plt.title(f"Actual: {actual}\nPredicted: {predicted}")
+    plt.axis("off")
+
+plt.tight_layout()
 plt.show()
-
-print("\nConfusion Matrix: ")
-print(cm)
-print("\nClassification Report: ")
-print(classification_report(
-    y_true,
-    y_pred,
-    target_names=["Bird","Drone"]
-))
-
-report = classification_report(
-    y_true, y_pred, 
-    target_names=["Bird","Drone"]
-)
-print("\nClassification Report:\n")
-print(report)
-
-report_path = project_path / "5. results" / "metrics"
-report_path.mkdir(exist_ok=True)
-with open(report_path / "cnn_classification_report.txt", "w") as f:
-    f.write(report)

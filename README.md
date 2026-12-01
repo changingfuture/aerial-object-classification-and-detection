@@ -1,6 +1,6 @@
 # Aerial Object Classification & Detection
 
-A deep learning project exploring the classification and detection of birds and drones in aerial imagery using Convolutional Neural Networks, transfer learning, and YOLO object detection.
+A deep learning project exploring the classification and detection of birds and drones in aerial imagery using Convolutional Neural Networks (CNNs), transfer learning, and YOLOv8 object detection.
 
 The project combines image classification and object detection to explore different approaches to aerial object recognition.
 
@@ -14,7 +14,7 @@ Three deep learning approaches were implemented and evaluated:
 
 - Custom Convolutional Neural Network (CNN)
 - MobileNetV2 using Transfer Learning
-- YOLO11n for Object Detection
+- YOLOv8n for Object Detection
 
 A Streamlit application was also developed to demonstrate classification and detection using the trained models.
 
@@ -23,7 +23,7 @@ A Streamlit application was also developed to demonstrate classification and det
 - Binary image classification (Bird vs Drone)
 - Custom CNN architecture
 - MobileNetV2 transfer learning
-- YOLO11n object detection
+- YOLOv8n object detection
 - Model evaluation and comparison
 - Confusion matrix and performance visualizations
 - ONNX-based CNN inference
@@ -54,9 +54,9 @@ MobileNetV2 was used as a transfer learning approach for the same binary classif
 
 The model was evaluated against the custom CNN to compare the performance of a custom architecture with a pretrained architecture.
 
-### 3. YOLO11n
+### 3. YOLOv8n
 
-YOLO11n was trained for bird and drone object detection.
+YOLOv8n was trained for bird and drone object detection.
 
 Unlike image classification, object detection identifies objects within an image and predicts their locations using bounding boxes. This allows the model to detect and localize objects within the same image.
 
@@ -89,16 +89,16 @@ The Custom CNN achieved higher test performance than MobileNetV2 across the eval
 | Actual Bird | 96 | 25 |
 | Actual Drone | 25 | 69 |
 
-### Object Detection — YOLO11n
+### Object Detection — YOLOv8n
 
 | Metric | Result |
 |---|---:|
-| Precision | 98.1% |
-| Recall | 98.3% |
-| mAP@50 | 99.3% |
-| mAP@50–95 | 76.4% |
+| Precision | 97.40% |
+| Recall | 97.90% |
+| mAP@50 | 98.80% |
+| mAP@50–95 | 76.80% |
 
-YOLO11n achieved strong detection results on the evaluated test dataset. The difference between mAP@50 and mAP@50–95 reflects the increased difficulty of achieving accurate bounding-box localization under stricter IoU thresholds.
+YOLOv8n achieved strong detection results on the evaluated test dataset. The difference between mAP@50 and mAP@50–95 reflects the increased difficulty of achieving accurate bounding-box localization under stricter IoU thresholds.
 
 ## Model Comparison
 
@@ -116,7 +116,7 @@ The application provides:
 
 - Image upload
 - CNN-based image classification
-- YOLO-based object detection
+- YOLOv8-based object detection
 - Prediction confidence display
 - Bounding-box visualization
 - Adjustable detection confidence threshold
@@ -147,39 +147,23 @@ The classification and detection models run independently. As a result, their pr
 
 ![Model Comparison](5.%20results/plots/model_comparison.png)
 
-### YOLO11n
+### YOLOv8n
 
-![YOLO Performance](5.%20results/plots/yolo_performance.png)
+![YOLOv8 Performance](5.%20results/plots/yolo_performance.png)
 
 ## Project Structure
 
 ```text
 aerial_object_classification_and_detection/
 │
-├── 1. dataset/                  # Datasets (not included)
+├── 1. dataset/                  # Classification dataset
 ├── 2. notebooks/                # Experiments and notebooks
 ├── 3. src/                      # Source code
 ├── 4. models/                    # Trained models
-│   ├── classification/
-│   │   └── bird_drone_cnn.onnx
-│   ├── detection/
-│   │   └── best.pt
-│   ├── best_cnn.keras
-│   └── best_mobilenet.keras
-│
-├── 5. results/
-│   ├── detection_predictions/
-│   ├── metrics/
-│   ├── plots/
-│   ├── cnn_history.pkl
-│   └── mobilenet_history.pkl
-│
-├── 6. app/
-│   └── app.py
-│
-├── 7. docs/
-│
+├── 5. results/                   # Evaluation results and plots
+├── 6. app/                       # Streamlit application
 ├── requirements.txt
+├── packages.txt
 ├── .gitignore
 └── README.md
 ```
@@ -189,13 +173,13 @@ aerial_object_classification_and_detection/
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/aerial_object_classification_and_detection.git
+git clone https://github.com/changingfuture/aerial-object-classification-and-detection.git
 ```
 
 ### 2. Navigate to the project directory
 
 ```bash
-cd aerial_object_classification_and_detection
+cd aerial-object-classification-and-detection
 ```
 
 ### 3. Create a virtual environment
@@ -267,3 +251,12 @@ Dataset sources and licensing information should be retained with the original d
 This project was developed as a learning experience in machine learning, computer vision, image classification, transfer learning, and object detection.
 
 Special thanks to the developers and contributors of TensorFlow, Keras, Ultralytics, ONNX Runtime, Streamlit, and the dataset providers whose resources supported this project.
+
+## Author
+
+**Adil Ali**
+
+B.S. Artificial Intelligence & Cybersecurity  
+Indian Institute of Technology Patna
+
+[GitHub](https://github.com/changingfuture) · [LinkedIn](https://linkedin.com/in/adilcodes)
