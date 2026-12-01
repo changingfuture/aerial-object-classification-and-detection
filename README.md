@@ -153,18 +153,80 @@ The classification and detection models run independently. As a result, their pr
 
 ## Project Structure
 
+## Project Structure
+
 ```text
-aerial_object_classification_and_detection/
+aerial-object-classification-and-detection/
 │
-├── 1. dataset/                  # Classification dataset
-├── 2. notebooks/                # Experiments and notebooks
-├── 3. src/                      # Source code
-├── 4. models/                    # Trained models
-├── 5. results/                   # Evaluation results and plots
-├── 6. app/                       # Streamlit application
-├── requirements.txt
-├── packages.txt
+├── 1. dataset/                            # Image datasets
+│
+├── 2. notebooks/
+│   └── augmentation_testing.ipynb           # Augmentation experiments
+│
+├── 3. src/
+│   ├── detection/
+│   │   ├── dataset_check.py
+│   │   ├── evaluate_yolo.py
+│   │   ├── predict.py
+│   │   ├── train_yolo.py
+│   │   └── yolo_result_visualization.py
+│   │
+│   ├── models/
+│   │   ├── cnn_model.py
+│   │   ├── mobilenet_model.py
+│   │   ├── predict_cnn.py
+│   │   └── test_onnx_cnn.py
+│   │
+│   ├── preprocessing/
+│   │   ├── dataset_augmentation.py
+│   │   └── dataset_loader.py
+│   │
+│   ├── dataset_exploration.py
+│   ├── detection_preview.py
+│   ├── evaluation_cnn.py
+│   ├── evaluation_mobilenet.py
+│   ├── inference.py
+│   ├── misclassified_analysis.py
+│   ├── model_comparison.py
+│   ├── results_visualization.py
+│   ├── train_cnn.py
+│   └── train_mobilenet.py
+│
+├── 4. models/
+│   ├── classification/
+│   │   └── bird_drone_cnn.onnx
+│   │
+│   └── detection/
+│       ├── best.pt
+│       └── yolov8n.pt
+│
+├── 5. results/
+│   ├── detection/
+│   │   └── predictions/
+│     │
+│   ├── metrics/
+│   │   ├── cnn_classification_report.txt
+│     │   └── mobilenet_classification_report.txt
+│     │
+│   ├── plots/
+│   │   ├── cnn_accuracy.png
+│     │   ├── cnn_cm.png
+│     │   ├── cnn_loss.png
+│     │   ├── mobilenet_accuracy.png
+│     │   ├── mobilenet_cm.png
+│     │   ├── mobilenet_loss.png
+│     │   ├── model_comparison.png
+│     │   └── yolo_performance.png
+│     │
+│   ├── cnn_history.pkl
+│     └── mobilenet_history.pkl
+│
+├── 6. app/
+│   └── app.py                              # Streamlit application
+│
 ├── .gitignore
+├── packages.txt
+├── requirements.txt
 └── README.md
 ```
 
