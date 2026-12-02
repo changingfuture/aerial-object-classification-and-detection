@@ -12,6 +12,34 @@ Explore the live application and test bird and drone classification and detectio
 
 🔗 [Launch Aerial Object Classification & Detection](https://aerial-object-classification-and-detection-7ucknozrjrllf5qzusy.streamlit.app/)
 
+## 🖥️ Streamlit Application Preview
+
+The project includes an interactive Streamlit application that allows users to upload images and perform bird and drone classification and object detection.
+
+### Initial Application
+
+The application's initial interface before an image is uploaded.
+
+![Initial Application](7.%20screenshots/app_initial_state.png)
+
+### Bird Classification
+
+Examples of bird classification with different prediction confidence levels.
+
+| High Confidence | Low Confidence |
+|---|---|
+| ![Bird - High Confidence](7.%20screenshots/bird_high_confidence.png) | ![Bird - Low Confidence](7.%20screenshots/bird_low_confidence.png) |
+
+### Drone Classification
+
+Examples of drone classification with different prediction confidence levels.
+
+| High Confidence | Low Confidence |
+|---|---|
+| ![Drone - High Confidence](7.%20screenshots/drone_high_confidence.png) | ![Drone - Low Confidence](7.%20screenshots/drone_low_confidence.png) |
+
+These examples demonstrate how the application presents predictions and their corresponding confidence scores for different input images.
+
 ## Overview
 
 Aerial imagery can contain objects that are difficult to distinguish depending on their size, appearance, viewing angle, and environment. This project focuses on identifying two classes of aerial objects: **Birds and Drones**.
@@ -159,12 +187,12 @@ The classification and detection models run independently. As a result, their pr
 
 ## Project Structure
 
-```text
 aerial-object-classification-and-detection/
 │
-├── 1. dataset/                     # Dataset (not included)
+├── 1. dataset/                         [Not included in GitHub]
+│
 ├── 2. notebooks/
-│   └── augmentation_testing.ipynb
+│   └── 1. augmentation_testing.ipynb
 │
 ├── 3. src/
 │   ├── detection/
@@ -196,8 +224,11 @@ aerial-object-classification-and-detection/
 │   └── train_mobilenet.py
 │
 ├── 4. models/
+│   ├── best_mobilenet.keras
+│   │
 │   ├── classification/
 │   │   └── bird_drone_cnn.onnx
+│   │
 │   └── detection/
 │       ├── best.pt
 │       └── yolov8n.pt
@@ -205,9 +236,12 @@ aerial-object-classification-and-detection/
 ├── 5. results/
 │   ├── detection/
 │   │   └── predictions/
+│   │       └── 0a7e246b483ed57b_jpg.rf.446903614d856f120545c0fc350c2209.jpg
+│   │
 │   ├── metrics/
 │   │   ├── cnn_classification_report.txt
 │   │   └── mobilenet_classification_report.txt
+│   │
 │   ├── plots/
 │   │   ├── cnn_accuracy.png
 │   │   ├── cnn_cm.png
@@ -217,17 +251,24 @@ aerial-object-classification-and-detection/
 │   │   ├── mobilenet_loss.png
 │   │   ├── model_comparison.png
 │   │   └── yolo_performance.png
+│   │
 │   ├── cnn_history.pkl
 │   └── mobilenet_history.pkl
 │
 ├── 6. app/
 │   └── app.py
 │
+├── 7. screenshots/      
+│   ├── app_initial_state.png   
+│   ├── bird_high_confidence.png
+│   ├── bird_low_confidence.png
+│   ├── drone_high_confidence.png
+│   └── drone_low_confidence.png    
+│
 ├── .gitignore
 ├── packages.txt
 ├── requirements.txt
 └── README.md
-```
 
 ## Installation
 
